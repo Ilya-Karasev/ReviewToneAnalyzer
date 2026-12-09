@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# PyCharm
+.idea/
+
+# Training checkpoints
+rubert_results/exp_smoothed_weights_090/checkpoints/
+
+# Temporary Wildberries files
+wb_feedbacks.html
+wb_feedbacks.png
+wb_reviews.json
+wb_classified_reviews.json
+
+# Logs and temporary files
+*.log
+*.tmp

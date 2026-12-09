@@ -1,0 +1,47 @@
+{
+  "model": "cointegrated/rubert-tiny2",
+  "max_length": 256,
+  "batch_size": 8,
+  "epochs_configured": 3,
+  "learning_rate": 2e-05,
+  "training_seconds": 5313.8690506001,
+  "test_accuracy": 0.8364618153767035,
+  "test_macro_f1": 0.638904862611871,
+  "test_precision_macro": 0.6342305429859009,
+  "test_recall_macro": 0.6451002740311339,
+  "best_checkpoint": "D:\\PycharmProjects\\ProdPractice\\rubert_results\\checkpoints\\checkpoint-2896",
+  "best_validation_macro_f1": 0.6461100730637535,
+  "classification_report": {
+    "negative": {
+      "precision": 0.7370078740157481,
+      "recall": 0.7440381558028617,
+      "f1-score": 0.740506329113924,
+      "support": 629.0
+    },
+    "neutral": {
+      "precision": 0.23140495867768596,
+      "recall": 0.2781456953642384,
+      "f1-score": 0.25263157894736843,
+      "support": 302.0
+    },
+    "positive": {
+      "precision": 0.9342787962642685,
+      "recall": 0.9131169709263015,
+      "f1-score": 0.9235766797743203,
+      "support": 2958.0
+    },
+    "accuracy": 0.8364618153767035,
+    "macro avg": {
+      "precision": 0.6342305429859009,
+      "recall": 0.6451002740311339,
+      "f1-score": 0.638904862611871,
+      "support": 3889.0
+    },
+    "weighted avg": {
+      "precision": 0.8477909307344491,
+      "recall": 0.8364618153767035,
+      "f1-score": 0.8418650132751873,
+      "support": 3889.0
+    }
+  }
+}

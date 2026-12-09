@@ -1,0 +1,63 @@
+{
+    "experiment": "D_smoothed_weights",
+    "model": "cointegrated/rubert-tiny2",
+    "checkpoint": "rubert_results/exp_smoothed_weights_090/checkpoints/checkpoint-2896",
+    "alpha": 0.9,
+    "max_length": 256,
+    "batch_size": 8,
+    "test_samples": 3889,
+    "test_accuracy": 0.8446901517099511,
+    "test_macro_f1": 0.6480240357249053,
+    "test_precision_macro": 0.646964105381404,
+    "test_recall_macro": 0.6495932414017392,
+    "classification_report": {
+        "negative": {
+            "precision": 0.7491909385113269,
+            "recall": 0.7360890302066773,
+            "f1-score": 0.7425821972734563,
+            "support": 629.0
+        },
+        "neutral": {
+            "precision": 0.26047904191616766,
+            "recall": 0.28807947019867547,
+            "f1-score": 0.27358490566037735,
+            "support": 302.0
+        },
+        "positive": {
+            "precision": 0.9312223357167178,
+            "recall": 0.9246112237998648,
+            "f1-score": 0.9279050042408821,
+            "support": 2958.0
+        },
+        "accuracy": 0.8446901517099511,
+        "macro avg": {
+            "precision": 0.646964105381404,
+            "recall": 0.6495932414017392,
+            "f1-score": 0.6480240357249053,
+            "support": 3889.0
+        },
+        "weighted avg": {
+            "precision": 0.8496943790260628,
+            "recall": 0.8446901517099511,
+            "f1-score": 0.8471200427202281,
+            "support": 3889.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            463,
+            91,
+            75
+        ],
+        [
+            88,
+            87,
+            127
+        ],
+        [
+            67,
+            156,
+            2735
+        ]
+    ]
+}
