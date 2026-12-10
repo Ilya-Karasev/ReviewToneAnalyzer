@@ -7,19 +7,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 HTML_PATH = PROJECT_ROOT / "wb_feedbacks.html"
 JSON_PATH = PROJECT_ROOT / "wb_reviews.json"
 
-
 def get_text(element):
-    """Получение очищенного текста HTML-элемента."""
-
     if element is None:
         return ""
 
     return element.get_text(" ", strip=True)
 
-
 def extract_author(card):
-    """Извлечение автора отзыва."""
-
     author = card.select_one('meta[itemprop="author"]')
 
     if author:
@@ -35,10 +29,7 @@ def extract_author(card):
 
     return ""
 
-
 def extract_date(card):
-    """Извлечение даты отзыва."""
-
     date_element = card.select_one(".text--uozw6")
 
     if date_element:
@@ -46,10 +37,7 @@ def extract_date(card):
 
     return ""
 
-
 def extract_rating(card):
-    """Извлечение оценки отзыва."""
-
     stars = card.select_one(".stars-line")
 
     if stars is None:
@@ -63,13 +51,7 @@ def extract_rating(card):
 
     return None
 
-
 def extract_review_content(card):
-    """
-    Извлечение основного текста, достоинств,
-    недостатков и комментария.
-    """
-
     body = card.select_one('[itemprop="reviewBody"]')
 
     result = {
@@ -83,9 +65,7 @@ def extract_review_content(card):
         return result
 
     raw_text = body.get_text("\n", strip=True)
-
     pattern = r"(Достоинства|Недостатки|Комментарий)\s*:"
-
     parts = re.split(
         pattern,
         raw_text,
@@ -113,10 +93,7 @@ def extract_review_content(card):
 
     return result
 
-
 def extract_categories(card):
-    """Извлечение отдельных категорий плюсов товара."""
-
     categories = []
 
     for element in card.select(
@@ -129,17 +106,9 @@ def extract_categories(card):
 
     return categories
 
-
 def parse_reviews(html: str, product_id: str) -> dict:
-    """
-    Разбирает HTML и возвращает информацию о товаре
-    и его отзывах.
-    """
-
     soup = BeautifulSoup(html, "html.parser")
-
     product_title = ""
-
     title_element = soup.select_one(
         '[data-testid="product-line-name"]'
     )
@@ -176,10 +145,7 @@ def parse_reviews(html: str, product_id: str) -> dict:
         "reviews": reviews
     }
 
-
 def save_reviews(data: dict, output_path: Path = JSON_PATH):
-    """Сохраняет результаты парсинга в JSON."""
-
     output_path.write_text(
         json.dumps(
             data,
@@ -189,10 +155,7 @@ def save_reviews(data: dict, output_path: Path = JSON_PATH):
         encoding="utf-8"
     )
 
-
 def main():
-    """Самостоятельный запуск парсера."""
-
     if not HTML_PATH.exists():
         print(f"Файл не найден: {HTML_PATH}")
         return
@@ -200,14 +163,11 @@ def main():
     print("Загружаем HTML...")
 
     html = HTML_PATH.read_text(encoding="utf-8")
-
-    # Артикул для самостоятельного запуска.
     product_id = "439785703"
 
     print("Разбираем карточки отзывов...")
 
     data = parse_reviews(html, product_id)
-
     save_reviews(data)
 
     print("\n" + "=" * 55)
@@ -265,7 +225,6 @@ def main():
             print(f"Достоинства: {review['pros']}")
             print(f"Недостатки: {review['cons']}")
             print(f"Комментарий: {review['comment']}")
-
 
 if __name__ == "__main__":
     main()

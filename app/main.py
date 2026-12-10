@@ -126,7 +126,6 @@ def inject_analysis_button(page):
 
     return result
 
-
 def display_product_report(page, report):
     page.evaluate(
         """
@@ -314,7 +313,6 @@ def display_product_report(page, report):
         report
     )
 
-
 def display_review_sentiments(page, classified_data):
     if page.is_closed():
         return
@@ -416,7 +414,6 @@ def display_review_sentiments(page, classified_data):
         """,
         classified_data
     )
-
 
 def set_scroll_notice(page, visible):
     if page.is_closed():
@@ -529,7 +526,6 @@ def set_scroll_notice(page, visible):
         visible
     )
 
-
 def restore_cached_report(page, product_id, analysis_cache):
     cached_result = analysis_cache.get(product_id)
 
@@ -552,7 +548,6 @@ def restore_cached_report(page, product_id, analysis_cache):
     )
 
     return True
-
 
 def main():
     print("=" * 55)
@@ -645,7 +640,6 @@ def main():
                     continue
 
                 while not page.is_closed():
-
                     if page.url != current_url:
                         break
 
@@ -774,16 +768,13 @@ def main():
                                 """,
                                 str(error)
                             )
-
         except Exception as error:
             print(f"\nОшибка работы браузера: {error}")
-
         finally:
             if browser.is_connected():
                 browser.close()
 
             print("\nРабота программы завершена.")
-
 
 if __name__ == "__main__":
     main()

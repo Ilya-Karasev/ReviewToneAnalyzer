@@ -4,9 +4,7 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-# ============================================================
-# CONFIGURATION
-# ============================================================
+# Конфигурация
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -33,9 +31,7 @@ LABEL2RU = {
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-# ============================================================
-# MODEL LOADING
-# ============================================================
+# Загурзка модели
 
 def load_model():
     if not MODEL_PATH.exists():
@@ -60,9 +56,7 @@ def load_model():
 
 tokenizer, model = load_model()
 
-# ============================================================
-# TEXT PREPROCESSING
-# ============================================================
+# Предобработка текста
 
 def combine_text(text="", pros="", cons=""):
     """Объединение текстовых полей отзыва."""
@@ -80,18 +74,9 @@ def combine_text(text="", pros="", cons=""):
 
     return "\n".join(parts)
 
-# ============================================================
-# SENTIMENT CLASSIFICATION
-# ============================================================
+# Классификация отзывов
 
 def predict(text: str = "", pros: str = "", cons: str = "",) -> dict:
-    """
-    Определение тональности отзыва.
-
-    Возвращает предсказанный класс и вероятности
-    всех трёх классов.
-    """
-
     combined_text = combine_text(text, pros, cons)
 
     if not combined_text:
@@ -134,11 +119,6 @@ def predict(text: str = "", pros: str = "", cons: str = "",) -> dict:
     }
 
 def predict_batch(reviews: list[dict]) -> list[dict]:
-    """
-    Пакетная классификация отзывов.
-    Модель и токенизатор используются повторно.
-    """
-
     texts = [
         combine_text(
             review.get("text", ""),

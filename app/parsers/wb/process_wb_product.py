@@ -18,10 +18,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 CLASSIFIED_JSON_PATH = PROJECT_ROOT / "wb_classified_reviews.json"
 
 def extract_product_id(url: str) -> str:
-    """
-    Извлекает артикул товара Wildberries из ссылки.
-    """
-
     parsed_url = urlparse(url.strip())
     hostname = parsed_url.hostname or ""
 
@@ -41,15 +37,8 @@ def extract_product_id(url: str) -> str:
     return match.group(1)
 
 def classify_reviews(data: dict) -> dict:
-    """
-    Классифицирует отзывы с помощью RuBERT.
-    Сохраняет исходные индексы карточек для сопоставления
-    результатов с отзывами на странице Wildberries.
-    """
-
     reviews = data["reviews"]
 
-    # Сохраняем исходный индекс каждого отзыва.
     text_reviews = [
         (index, review)
         for index, review in enumerate(reviews)
@@ -71,7 +60,6 @@ def classify_reviews(data: dict) -> dict:
             "classified_reviews": []
         }
 
-    # Передаём модели только сами отзывы.
     predictions = predict_batch([
         review for _, review in text_reviews
     ])
@@ -101,10 +89,6 @@ def classify_reviews(data: dict) -> dict:
     }
 
 def save_classified_reviews(data: dict) -> None:
-    """
-    Сохраняет классифицированные отзывы в JSON.
-    """
-
     with open(
         CLASSIFIED_JSON_PATH,
         "w",
@@ -122,12 +106,7 @@ def save_classified_reviews(data: dict) -> None:
         f"{CLASSIFIED_JSON_PATH}"
     )
 
-
 def create_product_report(data: dict) -> dict:
-    """
-    Формирует сводный отчёт по товару.
-    """
-
     reviews = data["classified_reviews"]
     total = len(reviews)
 
@@ -159,18 +138,12 @@ def create_product_report(data: dict) -> dict:
         "sentiment_percentages": percentages
     }
 
-
 def print_statistics(data: dict) -> None:
-    """
-    Выводит сводную статистику классификации.
-    """
-
     report = create_product_report(data)
 
     print("\n" + "=" * 55)
     print("РЕЗУЛЬТАТЫ КЛАССИФИКАЦИИ")
     print("=" * 55)
-
     print(f"Товар: {report['product_name']}")
     print(f"Артикул: {report['product_id']}")
     print(f"Всего карточек отзывов: {report['total_reviews']}")
@@ -193,12 +166,7 @@ def print_statistics(data: dict) -> None:
 
     return report
 
-
 def process_product(url: str) -> None:
-    """
-    Выполняет полный цикл обработки одного товара.
-    """
-
     try:
         product_id = extract_product_id(url)
     except ValueError as error:
@@ -207,9 +175,7 @@ def process_product(url: str) -> None:
 
     print(f"\nАртикул товара: {product_id}")
 
-    # 1. Получение HTML
     print("\n[1/5] Получение страницы отзывов...")
-
     fetch_result = fetch_reviews_page(
         product_id,
         headless=False
@@ -230,9 +196,7 @@ def process_product(url: str) -> None:
         )
         return
 
-    # 2. Парсинг HTML
     print("\n[2/5] Извлечение отзывов...")
-
     html = HTML_PATH.read_text(encoding="utf-8")
     reviews_data = parse_reviews(html, product_id)
 
@@ -241,24 +205,16 @@ def process_product(url: str) -> None:
 
     save_reviews(reviews_data, JSON_PATH)
 
-    # 3. Классификация
     print("\n[3/5] Классификация отзывов...")
-
     classified_data = classify_reviews(reviews_data)
 
-    # 4. Сохранение результатов
     print("\n[4/5] Сохранение результатов...")
-
     save_classified_reviews(classified_data)
 
-    # 5. Формирование отчёта
     print("\n[5/5] Формирование сводного отчёта...")
-
     report = print_statistics(classified_data)
 
     print("\nОбработка товара завершена.")
-
-    # Повторное открытие страницы с отчётом
     show_product_report(product_id, report)
 
 def main():

@@ -19,8 +19,6 @@ def main():
 
     reviews = data.get("reviews", [])
 
-    # Оставляем отзывы, содержащие хотя бы одно
-    # текстовое поле, используемое моделью.
     text_reviews = [
         review
         for review in reviews
@@ -40,7 +38,6 @@ def main():
     print("\nЗапускаем RuBERT...")
 
     predictions = predict_batch(text_reviews)
-
     classified_reviews = []
 
     for review, prediction in zip(text_reviews, predictions):
@@ -75,7 +72,6 @@ def main():
     print("\n" + "=" * 60)
     print("РЕЗУЛЬТАТЫ КЛАССИФИКАЦИИ")
     print("=" * 60)
-
     print(f"Товар: {data['name']}")
     print(f"Артикул: {data['product_id']}")
     print(f"Обработано отзывов: {len(classified_reviews)}")
@@ -107,7 +103,6 @@ def main():
         print(f"{label}: {count}")
 
     print(f"\nРезультаты сохранены: {OUTPUT_PATH}")
-
 
 if __name__ == "__main__":
     main()

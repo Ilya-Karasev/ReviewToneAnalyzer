@@ -17,7 +17,6 @@ with sync_playwright() as p:
         print("\nТекст страницы:")
         print(page.locator("body").inner_text()[:12000])
 
-        # Сохраняем HTML до закрытия браузера
         html = page.content()
 
         with open("wb_feedbacks.html", "w", encoding="utf-8") as f:

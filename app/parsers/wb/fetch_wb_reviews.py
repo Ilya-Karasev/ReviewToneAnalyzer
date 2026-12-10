@@ -5,22 +5,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 HTML_PATH = PROJECT_ROOT / "wb_feedbacks.html"
 
 # Параметры автоматической прокрутки
+
 SCROLL_PAUSE = 2000
 MAX_IDLE_SCROLLS = 5
 MAX_SCROLLS = 100
 
-
 def collect_reviews_from_page(page) -> tuple[str, str]:
-    """
-    Собирает отзывы из уже открытой страницы Wildberries.
-    Не запускает и не закрывает браузер.
-
-    Возвращает:
-        ("success", html) — отзывы найдены;
-        ("empty", html)   — отзывы отсутствуют;
-        ("error", "")     — ошибка сбора.
-    """
-
     try:
         cards = page.locator(
             '[data-testid="feedbacks-list-item"]'
@@ -108,7 +98,6 @@ def collect_reviews_from_page(page) -> tuple[str, str]:
                 "Загрузка могла быть неполной."
             )
 
-        # Возвращаем пользователя к началу страницы.
         page.evaluate("window.scrollTo(0, 0)")
         page.wait_for_timeout(500)
 
@@ -121,15 +110,6 @@ def collect_reviews_from_page(page) -> tuple[str, str]:
         return "error", ""
 
 def fetch_reviews_page(product_id: str, headless: bool = False) -> str:
-    """
-    Загружает страницу отзывов Wildberries,
-    автоматически прокручивает её и сохраняет HTML.
-    Возвращает:
-        "success" — отзывы найдены;
-        "empty"   — отзывы отсутствуют;
-        "error"   — ошибка получения страницы.
-    """
-
     if not product_id.isdigit():
         print("Ошибка: артикул должен содержать только цифры.")
         return "error"
@@ -174,7 +154,6 @@ def fetch_reviews_page(product_id: str, headless: bool = False) -> str:
                 '[data-testid="feedbacks-list-item"]'
             )
 
-            # Ожидаем появления первых отзывов
             try:
                 cards.first.wait_for(
                     state="attached",
@@ -288,14 +267,7 @@ def fetch_reviews_page(product_id: str, headless: bool = False) -> str:
         finally:
             browser.close()
 
-
 def show_product_report(product_id: str, report: dict):
-    """
-    Повторно открывает страницу отзывов Wildberries,
-    отображает сводный отчёт над списком отзывов
-    и ждёт закрытия браузера пользователем.
-    """
-
     if not product_id.isdigit():
         print("Ошибка: некорректный артикул товара.")
         return
@@ -332,7 +304,6 @@ def show_product_report(product_id: str, report: dict):
                 )
                 return
 
-            # Внедряем блок отчёта над отзывами.
             page.evaluate(
                 """
                 (report) => {
@@ -502,20 +473,15 @@ def show_product_report(product_id: str, report: dict):
             print("Сводный отчёт отображён на странице Wildberries.")
             print("Закройте окно браузера, чтобы продолжить.")
 
-            # Ожидаем закрытия браузера пользователем без ограничения времени.
             page.wait_for_event("close", timeout=0)
-
             print("Окно браузера закрыто.")
-
         except Exception as error:
             print(f"Ошибка отображения отчёта: {error}")
-
         finally:
             browser.close()
 
 def main():
     product_id = input("Введите артикул товара: ").strip()
-
     result = fetch_reviews_page(product_id)
 
     if result == "success":
@@ -524,7 +490,6 @@ def main():
         print("\nУ товара нет отзывов.")
     else:
         print("\nНе удалось получить страницу отзывов.")
-
 
 if __name__ == "__main__":
     main()
